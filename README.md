@@ -29,30 +29,56 @@ npx expo start
 
 El código está organizado bajo el principio de separación de responsabilidades:
 
-```text
+```
 autofix-app/
 ├── src/
 │   ├── app/
-│   │   └── index.tsx            # Navegación y estado central
+│   │   ├── (auth)/
+│   │   │   ├── login.tsx            # Inicio de sesión
+│   │   │   ├── register.tsx         # Registro de usuario
+│   │   │   └── _layout.tsx
+│   │   ├── (tabs)/
+│   │   │   ├── index.tsx            # Pantalla principal
+│   │   │   ├── solicitudes.tsx      # Lista de solicitudes
+│   │   │   ├── clima.tsx            # Clima
+│   │   │   └── _layout.tsx
+│   │   ├── solicitud/
+│   │   │   ├── form.tsx             # Formulario de solicitud
+│   │   │   └── [id].tsx             # Detalle de una solicitud
+│   │   └── _layout.tsx              # Navegación principal
 │   ├── domain/
-│   │   └── Solicitud.ts         # Datos de la solicitud automotriz
+│   │   ├── Clima.ts                 # Datos del clima
+│   │   └── Solicitud.ts             # Datos de la solicitud automotriz
 │   ├── infraestructura/
 │   │   └── context/
 │   │       ├── AuthContext.tsx          # Manejo de la sesión del usuario
-│   │       └── SolicitudesContext.tsx   # Manejo de las solicitudes
+│   │       ├── SolicitudesContext.tsx   # Manejo de las solicitudes
+│   │       ├── database/
+│   │       │   ├── database.ts              # Configuración de la base de datos
+│   │       │   └── solicitudRepository.ts   # Acceso a datos de solicitudes
+│   │       └── services/
+│   │           ├── climaService.ts          # Servicio del clima
+│   │           └── firebaseConfig.ts        # Configuración de Firebase
 │   ├── presentacion/
-│   │   ├── componentes/         # Componentes reutilizables
-│   │   │   ├── CustomButton.tsx # Botón táctil con variantes
-│   │   │   └── CustomInput.tsx  # Campo de texto con labels y errores
-│   │   └── vistas/              # Pantallas de la aplicación
-│   │       ├── LoginScreen.tsx          # Inicio de sesión
-│   │       ├── HomeScreen.tsx           # Pantalla principal
-│   │       ├── RegisterScreen.tsx       # Formulario de solicitud
-│   │       └── RegisterUserScreen.tsx   # Registro de usuario
+│   │   ├── componentes/             # Componentes reutilizables
+│   │   │   ├── CustomButton.tsx
+│   │   │   ├── CustomInput.tsx
+│   │   │   └── SolicitudCard.tsx
+│   │   └── vistas/                  # Pantallas de la aplicación
+│   │       ├── LoginScreen.tsx
+│   │       ├── RegisterUserScreen.tsx
+│   │       ├── HomeScreen.tsx
+│   │       ├── ClimaScreen.tsx
+│   │       ├── SolicitudesListScreen.tsx
+│   │       ├── SolicitudDetailScreen.tsx
+│   │       ├── SolicitudFormScreen.tsx
+│   │       └── RegisterScreen.tsx
+│   ├── public/
+│   │   └── logo.webp                # Logo de la app
 │   ├── shared/
-│   │   └── theme.ts             # Estilos y tema compartidos
+│   │   └── theme.ts                 # Estilos y tema compartidos
 │   └── global.css
-└── README.md                    # Documentación
+└── README.md                        # Documentación
 ```
 
 ## Equipo
